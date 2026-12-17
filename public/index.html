@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI STUDIO · AI 视频创作工作台</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles-v08.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 4.5v15l14-7.5z" fill="currentColor"/></svg>
+        </span>
+        <div class="brand-text">
+          <strong>AI STUDIO</strong>
+          <span>AI 视频创作工作台</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="runtimePill" class="runtime-pill" title="本地服务运行状态"><span class="dot dot-green"></span><span id="runtimeText">本地服务正常</span></span>
+        <label class="project-picker">
+          <span>项目</span>
+          <select id="projectSelect" aria-label="切换项目"></select>
+        </label>
+        <span id="saveIndicator" class="save-indicator" aria-live="polite"></span>
+        <button id="newProjectBtn" class="btn btn-accent" type="button">＋ 新建项目</button>
+        <button id="helpBtn" class="icon-top-btn" type="button" title="快捷帮助" aria-label="快捷帮助">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.7" r="1" fill="currentColor"/></svg>
+        </button>
+        <button id="themeToggleBtn" class="icon-top-btn" type="button" title="切换主题" aria-label="切换主题">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <button id="sidebarToggle" class="sidebar-toggle" type="button" title="收起 / 展开侧边栏" aria-label="收起或展开侧边栏">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="sidebar-toggle-text">收起侧边栏</span>
+          </button>
+        </div>
+        <nav id="stageNav" class="stage-nav" aria-label="制作阶段"></nav>
+        <div class="sidebar-foot">
+          <button id="douyinNavBtn" class="douyin-card" type="button">
+            <span class="douyin-card-top">
+              <span class="douyin-label">抖音数据</span>
+              <span id="douyinDot" class="dot dot-red"></span>
+            </span>
+            <span id="douyinNavText" class="douyin-sub">未连接</span>
+          </button>
+          <p class="sidebar-hint">原始素材只读 · 中间文件与成片保存在独立项目目录</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section id="emptyState" class="empty-state hidden">
+          <div class="empty-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 6a2 2 0 0 1 2-2h8l6 6v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 4v6h6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h2>还没有项目</h2>
+          <p>新建一个项目，开始管理素材、分镜和成片。</p>
+          <button id="emptyNewBtn" class="btn btn-accent" type="button">＋ 新建项目</button>
+        </section>
+
+        <section id="workspace" class="workspace hidden">
+          <header class="stage-head">
+            <div>
+              <p id="stageEyebrow" class="eyebrow"></p>
+              <h1 id="stageTitle"></h1>
+              <p id="stageDesc" class="stage-desc"></p>
+            </div>
+            <span id="stageBadge" class="badge"></span>
+          </header>
+          <div id="stageBody" class="stage-body"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">新建项目</h2>
+      <form id="newProjectForm" novalidate>
+        <label class="field">
+          <span>项目名称</span>
+          <input id="newProjectName" type="text" maxlength="80" placeholder="例如：长治冬天_第2条" autocomplete="off" required />
+        </label>
+        <div class="field">
+          <span>画面比例</span>
+          <div class="segmented" id="newAspectGroup" role="radiogroup" aria-label="画面比例">
+            <button type="button" class="seg active" data-aspect="9:16">9:16 竖屏</button>
+            <button type="button" class="seg" data-aspect="16:9">16:9 横屏</button>
+            <button type="button" class="seg" data-aspect="1:1">1:1 方形</button>
+          </div>
+        </div>
+        <label class="field">
+          <span>帧率</span>
+          <select id="newProjectFps">
+            <option value="30" selected>30 fps</option>
+            <option value="25">25 fps</option>
+            <option value="60">60 fps</option>
+          </select>
+        </label>
+        <p id="newProjectError" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" id="modalCancel" class="btn btn-ghost">取消</button>
+          <button type="submit" id="modalCreate" class="btn btn-accent">创建项目</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="helpBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal modal-help">
+      <h2 id="helpTitle">快捷帮助</h2>
+      <div class="help-steps">
+        <div class="help-step"><span class="help-num">01</span><div><strong>导入素材</strong><p>把照片或视频拖进上传区，原始素材只读保存；支持图片与视频分类、搜索、收藏、待选和排除。</p></div></div>
+        <div class="help-step"><span class="help-num">02</span><div><strong>AI 素材分析</strong><p>调用已配置的视觉模型识别场景、主体、画面质量与推荐用途；点击卡片可展开完整结果。</p></div></div>
+        <div class="help-step"><span class="help-num">03</span><div><strong>智能分镜</strong><p>左侧镜头列表可拖拽排序、添加或删除，中间实时预览，右侧编辑时长、画面描述、动画、转场与字幕。</p></div></div>
+        <div class="help-step"><span class="help-num">04</span><div><strong>动画与视频合成</strong><p>选择或 AI 生成动画组件，在「视频合成」中勾选字幕烧录和动画叠加后开始渲染。</p></div></div>
+        <div class="help-step"><span class="help-num">05</span><div><strong>音频与交付</strong><p>控制原声、背景音乐、配音和独立音轨；在「最终交付」预览成片、下载成片与交付文件。</p></div></div>
+        <div class="help-step"><span class="help-num">08</span><div><strong>宣传片工坊</strong><p>查看宣传片成片、字幕与分镜，录制真人旁白并重新渲染导出。</p></div></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="helpCloseBtn" class="btn btn-accent">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

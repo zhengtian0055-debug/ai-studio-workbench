@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>提词器 · AI 视频工作台教程口播稿</title>
+<style>
+  :root {
+    --bg: #0f1626;
+    --panel: rgba(20, 28, 46, 0.92);
+    --text: #f4f7fb;
+    --muted: #8d99ad;
+    --guide: #ff5a5f;
+    --accent: #5b8cff;
+    --line: rgba(255, 255, 255, 0.12);
+    --fs: 58px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #viewport {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    cursor: pointer;
+  }
+  #viewport::-webkit-scrollbar { display: none; }
+  #content {
+    padding: 36vh 0 60vh;
+    transition: transform 0.25s ease;
+  }
+  #content.mirror { transform: scaleX(-1); }
+  .line {
+    max-width: 1100px;
+    margin: 0 auto 9vh;
+    padding: 0 5vw;
+  }
+  .line .tag {
+    display: block;
+    font-size: calc(var(--fs) * 0.34);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.55em;
+    font-weight: 500;
+  }
+  .line .tag b { color: var(--accent); font-weight: 700; margin-right: 0.6em; }
+  .line .text {
+    font-size: var(--fs);
+    line-height: 1.62;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+  .line .hint {
+    display: inline-block;
+    margin-top: 0.6em;
+    font-size: calc(var(--fs) * 0.32);
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .line.playing .text { color: #ffffff; }
+  #guide {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 34vh;
+    height: 0;
+    border-top: 2px solid var(--guide);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 5;
+  }
+  #guide::before, #guide::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    border: 8px solid transparent;
+  }
+  #guide::before { left: 0; border-left: 12px solid var(--guide); border-right: 0; }
+  #guide::after { right: 0; border-right: 12px solid var(--guide); border-left: 0; }
+
+  #bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  #bar .title { font-size: 13px; color: var(--muted); margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button {
+    font: inherit;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  button:hover { background: rgba(255, 255, 255, 0.16); }
+  button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; min-width: 88px; }
+  button.primary.paused { background: rgba(255, 255, 255, 0.08); border-color: var(--line); }
+  .group { display: inline-flex; align-items: center; gap: 0; }
+  .group button { border-radius: 0; padding: 7px 10px; }
+  .group button:first-child { border-radius: 8px 0 0 8px; }
+  .group button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+  .val { font-size: 13px; color: var(--muted); padding: 0 8px; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+  #progress {
+    position: fixed;
+    left: 0; top: 0; height: 3px;
+    background: var(--accent);
+    width: 0;
+    z-index: 11;
+    transition: width 0.15s linear;
+  }
+  #hint-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 10;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    background: linear-gradient(transparent, rgba(15, 22, 38, 0.95) 40%);
+    text-align: center;
+    pointer-events: none;
+  }
+  @media (max-width: 640px) {
+    #bar .title { display: none; }
+    button { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+  <div id="progress"></div>
+  <div id="guide"></div>
+  <div id="bar">
+    <span class="title">提词器 · 教程口播稿</span>
+    <button id="playBtn" class="primary paused" type="button">▶ 开始</button>
+    <button id="restartBtn" type="button" title="回到开头（R）">↺ 重来</button>
+    <span class="group" aria-label="速度">
+      <button id="slowerBtn" type="button" title="慢一点（↓）">− 慢</button>
+      <span class="val" id="speedVal">70</span>
+      <button id="fasterBtn" type="button" title="快一点（↑）">快 +</button>
+    </span>
+    <span class="group" aria-label="字号">
+      <button id="fontDownBtn" type="button" title="字小一点（-）">A−</button>
+      <button id="fontUpBtn" type="button" title="字大一点（+）">A+</button>
+    </span>
+    <button id="mirrorBtn" type="button" title="左右翻转，用于提词器反射玻璃（M）">镜像</button>
+    <button id="fullBtn" type="button" title="全屏（F）">全屏</button>
+  </div>
+  <div id="viewport" aria-label="口播稿滚动区，点击开始或暂停">
+    <div id="content"></div>
+  </div>
+  <div id="hint-bar">点画面或按空格 开始 / 暂停 · ↑ ↓ 调速度 · + − 调字号 · R 重来 · M 镜像 · F 全屏</div>
+
+<script>
+(function () {
+  // 口播稿：《AI 视频工作台 · 教程片口播稿与分镜》逐句朗读版
+  var LINES = [
+    { id: "L01", step: "开场", text: "这条视频，教你用 AI 视频工作台做一条自己的短片，一共七步。" },
+    { id: "L02", step: "第 1 步 · 导入素材", text: "第一步，把照片和视频拖进素材库。原文件不会被改动，随时可以换。" },
+    { id: "L03", step: "第 2 步 · AI 分析素材", text: "第二步，点右上角的「分析全部」。AI 会逐个看懂画面，把场景、主体和亮点写出来。" },
+    { id: "L04", step: "第 3 步 · 智能分镜", text: "第三步，点「AI 生成分镜」。它会挑好素材、排好顺序，再给每个镜头配一句字幕。" },
+    { id: "L05", step: "第 3 步 · 智能分镜", text: "想改哪句字幕，先在时间线上点一下这个镜头。" },
+    { id: "L06", step: "第 3 步 · 智能分镜", text: "在右边改好文字，再点「应用并保存」。" },
+    { id: "L07", step: "第 3 步 · 智能分镜", text: "不喜欢它挑的素材？点「替换素材」，换成你自己想用的那一张。" },
+    { id: "L08", step: "第 3 步 · 智能分镜", text: "下面这条是时间线。按住一个镜头左右拖动，就能调整顺序。" },
+    { id: "L09", step: "第 3 步 · 智能分镜", text: "拖动镜头两端的白色竖条，可以把不要的部分裁掉。" },
+    { id: "L10", step: "第 3 步 · 智能分镜", text: "按空格播放，随时检查效果。" },
+    { id: "L11", step: "第 3 步 · 智能分镜", text: "哪一步改错了，按 Ctrl+Z 撤销。" },
+    { id: "L12", step: "第 4 步 · 动画制作", text: "第四步，标题和转场可以在动画库里挑。先实时预览，满意再放进视频。" },
+    { id: "L13", step: "第 5 步 · 视频合成", text: "第五步，确认好字幕和动画的选项，点「开始制作渲染」，剩下的交给电脑。" },
+    { id: "L14", step: "第 6 步 · 音频控制", text: "第六步，调整配音和背景音乐的音量，试听满意了再导出。" },
+    { id: "L15", step: "第 7 步 · 最终交付", text: "第七步，点「重新发布打包」。" },
+    { id: "L16", step: "第 7 步 · 最终交付", text: "成片、字幕、音轨和工程文件会一起打包好。" },
+    { id: "L16b", step: "第 7 步 · 最终交付", text: "所有素材和成片都保存在你自己的电脑上，只有调用 AI 模型时才会联网。" },
+    { id: "L17", step: "结尾", text: "工作台入口放在置顶评论。按这七步，你也可以做出自己的第一条短片。" }
+  ];
+
+  var viewport = document.getElementById("viewport");
+  var content = document.getElementById("content");
+  var playBtn = document.getElementById("playBtn");
+  var speedVal = document.getElementById("speedVal");
+  var progress = document.getElementById("progress");
+  var mirrorBtn = document.getElementById("mirrorBtn");
+  var fullBtn = document.getElementById("fullBtn");
+
+  content.innerHTML = LINES.map(function (l) {
+    return (
+      '<div class="line" data-id="' + l.id + '">' +
+      '<span class="tag"><b>' + l.id + '</b>' + l.step + '</span>' +
+      '<span class="text"></span>' +
+      "</div>"
+    );
+  }).join("");
+  var lineEls = Array.prototype.slice.call(content.querySelectorAll(".line"));
+  lineEls.forEach(function (el, i) {
+    el.querySelector(".text").textContent = LINES[i].text;
+  });
+
+  var state = { playing: false, speed: 70, fs: 58, mirror: false, wake: null, raf: 0, last: 0, lastId: "" };
+  try {
+    var saved = JSON.parse(localStorage.getItem("prompter-settings") || "{}");
+    if (typeof saved.speed === "number") state.speed = Math.min(220, Math.max(15, saved.speed));
+    if (typeof saved.fs === "number") state.fs = Math.min(140, Math.max(28, saved.fs));
+    else state.fs = window.innerWidth < 640 ? 34 : 58;
+  } catch (e) {
+    state.fs = window.innerWidth < 640 ? 34 : 58;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem("prompter-settings", JSON.stringify({ speed: state.speed, fs: state.fs }));
+    } catch (e) {}
+  }
+
+  function paint() {
+    document.documentElement.style.setProperty("--fs", state.fs + "px");
+    speedVal.textContent = String(state.speed);
+    mirrorBtn.classList.toggle("on", state.mirror);
+    content.classList.toggle("mirror", state.mirror);
+  }
+
+  function maxScroll() {
+    return Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+  }
+
+  function guideY() {
+    return viewport.clientHeight * 0.34;
+  }
+
+  function updateHighlight() {
+    var y = viewport.scrollTop + guideY();
+    var currentId = "";
+    var bestDist = Infinity;
+    for (var i = 0; i < lineEls.length; i++) {
+      var el = lineEls[i];
+      var top = el.offsetTop;
+      var bottom = top + el.offsetHeight;
+      if (y >= top - 30 && y <= bottom + 30) {
+        currentId = el.getAttribute("data-id");
+        break;
+      }
+      var dist = y < top ? top - y : y - bottom;
+      if (dist < bestDist) {
+        bestDist = dist;
+        currentId = el.getAttribute("data-id");
+      }
+    }
+    if (currentId !== state.lastId) {
+      state.lastId = currentId;
+      lineEls.forEach(function (el) {
+        el.classList.toggle("playing", el.getAttribute("data-id") === currentId);
+      });
+    }
+    var m = maxScroll();
+    progress.style.width = (m > 0 ? Math.min(100, (viewport.scrollTop / m) * 100) : 0) + "%";
+  }
+
+  function tick(now) {
+    if (!state.playing) return;
+    if (!state.last) state.last = now;
+    var dt = Math.min(0.1, (now - state.last) / 1000);
+    state.last = now;
+    var next = viewport.scrollTop + state.speed * dt;
+    var m = maxScroll();
+    if (next >= m) {
+      viewport.scrollTop = m;
+      updateHighlight();
+      pause();
+      return;
+    }
+    viewport.scrollTop = next;
+    updateHighlight();
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  async function requestWake() {
+    try {
+      if ("wakeLock" in navigator && !state.wake) {
+        state.wake = await navigator.wakeLock.request("screen");
+        state.wake.addEventListener("release", function () {
+          state.wake = null;
+        });
+      }
+    } catch (e) {}
+  }
+
+  function releaseWake() {
+    try {
+      if (state.wake) state.wake.release();
+    } catch (e) {}
+    state.wake = null;
+  }
+
+  function play() {
+    if (state.playing) return;
+    if (viewport.scrollTop >= maxScroll() - 2) viewport.scrollTop = 0;
+    state.playing = true;
+    state.last = 0;
+    playBtn.textContent = "❚❚ 暂停";
+    playBtn.classList.remove("paused");
+    requestWake();
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    state.playing = false;
+    playBtn.textContent = "▶ 开始";
+    playBtn.classList.add("paused");
+    cancelAnimationFrame(state.raf);
+    releaseWake();
+  }
+
+  function toggle() {
+    if (state.playing) pause();
+    else play();
+  }
+
+  function restart() {
+    pause();
+    viewport.scrollTop = 0;
+    updateHighlight();
+  }
+
+  function setSpeed(v) {
+    state.speed = Math.min(220, Math.max(15, Math.round(v)));
+    paint();
+    save();
+  }
+
+  function setFont(v) {
+    state.fs = Math.min(140, Math.max(28, Math.round(v)));
+    paint();
+    save();
+  }
+
+  function stop(e) {
+    e.stopPropagation();
+  }
+
+  playBtn.addEventListener("click", function (e) {
+    stop(e);
+    toggle();
+  });
+  document.getElementById("restartBtn").addEventListener("click", function (e) {
+    stop(e);
+    restart();
+  });
+  document.getElementById("slowerBtn").addEventListener("click", function (e) {
+    stop(e);
+    setSpeed(state.speed - 10);
+  });
+  document.getElementById("fasterBtn").addEventListener("click", function (e) {
+    stop(e);
+    setSpeed(state.speed + 10);
+  });
+  document.getElementById("fontDownBtn").addEventListener("click", function (e) {
+    stop(e);
+    setFont(state.fs - 4);
+  });
+  document.getElementById("fontUpBtn").addEventListener("click", function (e) {
+    stop(e);
+    setFont(state.fs + 4);
+  });
+  mirrorBtn.addEventListener("click", function (e) {
+    stop(e);
+    state.mirror = !state.mirror;
+    paint();
+  });
+  function toggleFull() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+  }
+  fullBtn.addEventListener("click", function (e) {
+    stop(e);
+    toggleFull();
+  });
+
+  viewport.addEventListener("click", function () {
+    toggle();
+  });
+  viewport.addEventListener("scroll", updateHighlight, { passive: true });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === " " || k === "Spacebar") {
+      e.preventDefault();
+      toggle();
+    } else if (k === "ArrowUp") {
+      e.preventDefault();
+      setSpeed(state.speed + 5);
+    } else if (k === "ArrowDown") {
+      e.preventDefault();
+      setSpeed(state.speed - 5);
+    } else if (k === "+" || k === "=") {
+      setFont(state.fs + 4);
+    } else if (k === "-" || k === "_") {
+      setFont(state.fs - 4);
+    } else if (k === "r" || k === "R") {
+      restart();
+    } else if (k === "m" || k === "M") {
+      state.mirror = !state.mirror;
+      paint();
+    } else if (k === "f" || k === "F") {
+      toggleFull();
+    }
+  });
+
+  window.addEventListener("resize", updateHighlight);
+  paint();
+  updateHighlight();
+})();
+</script>
+</body>
+</html>

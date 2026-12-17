@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI STUDIO · AI 视频创作工作台 · 7 步实操教程</title>
+<meta name="description" content="我让 AI 给自己造了一个视频工作室：7 步实操教程，从导入素材、AI 看懂素材、规划分镜、动画制作、视频合成、音频控制到最终交付。工作台本地运行，AI 负责理解与规划，本地工具负责执行，你负责目标与审核。" />
+<style>
+  :root {
+    --bg: #F5F7FB;
+    --bg-2: #EAF1FB;
+    --card: #FFFFFF;
+    --brand: #3978F6;
+    --brand-dark: #2457C5;
+    --brand-soft: #EAF2FF;
+    --ink: #172033;
+    --sub: #5C6B82;
+    --muted: #8490A3;
+    --line: #E6EBF2;
+    --line-2: #DCE6F4;
+    --green: #16A779;
+    --green-soft: #E7F8F2;
+    --orange: #FF8A3D;
+    --orange-deep: #D9601A;
+    --orange-soft: #FFF4E9;
+    --radius: 18px;
+    --shadow: 0 18px 46px rgba(23, 32, 51, 0.08);
+    --shadow-sm: 0 8px 22px rgba(23, 32, 51, 0.06);
+    --font: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(900px 500px at 85% -80px, rgba(57, 120, 246, 0.14), transparent 70%),
+      radial-gradient(700px 420px at -60px 480px, rgba(255, 138, 61, 0.10), transparent 70%),
+      var(--bg);
+    line-height: 1.7;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+  /* top nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 1.2px; color: var(--ink); font-size: 17px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--brand); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(57, 120, 246, 0.3); flex: 0 0 34px; }
+  .brand small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+  .nav-links { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .nav-links a { padding: 8px 12px; border-radius: 10px; color: #3a4860; font-weight: 700; font-size: 14px; }
+  .nav-links a:hover { background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; }
+  .nav-cta { background: var(--brand); color: #fff !important; padding: 8px 16px !important; border-radius: 999px !important; box-shadow: 0 8px 18px rgba(57, 120, 246, 0.28); }
+  .nav-cta:hover { background: var(--brand-dark) !important; }
+  /* hero */
+  .hero { padding: 56px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line-2); color: var(--sub); font-weight: 700; font-size: 13.5px; box-shadow: var(--shadow-sm); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); display: inline-block; }
+  .dot.green { background: var(--green); }
+  .dot.blue { background: var(--brand); }
+  h1 { font-size: clamp(34px, 5.2vw, 58px); line-height: 1.16; margin: 20px 0 14px; letter-spacing: 0.5px; font-weight: 900; }
+  h1 .blue { color: var(--brand); }
+  .lead { font-size: clamp(16px, 1.8vw, 19px); color: var(--sub); margin: 0 0 24px; max-width: 34em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 14px; font-weight: 800; font-size: 15.5px; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 12px 26px rgba(57, 120, 246, 0.32); }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line-2); box-shadow: var(--shadow-sm); }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
+  .stat { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+  .stat strong { display: block; font-size: 22px; font-weight: 900; color: var(--brand-dark); line-height: 1.2; }
+  .stat span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .hero-visual { position: relative; display: flex; justify-content: center; }
+  .hero-visual::before { content: ""; position: absolute; inset: 12% 8% 6% 8%; border-radius: 40px; background: linear-gradient(150deg, rgba(57,120,246,.18), rgba(255,138,61,.14)); filter: blur(28px); z-index: 0; }
+  .hero-cover { position: relative; z-index: 1; width: min(360px, 78vw); border-radius: 34px; overflow: hidden; box-shadow: 0 34px 80px rgba(23, 32, 51, 0.22), 0 6px 18px rgba(23, 32, 51, 0.08); border: 6px solid #fff; background: #fff; }
+  .hero-cover img { width: 100%; }
+  .float-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.96); border: 1.5px solid var(--line-2); border-radius: 14px; padding: 9px 14px; font-size: 13px; font-weight: 800; box-shadow: 0 14px 30px rgba(23,32,51,.14); white-space: nowrap; }
+  .float-chip small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .fc-1 { left: 0; top: 16%; }
+  .fc-2 { right: 0; top: 46%; }
+  .fc-3 { left: 4%; bottom: 8%; }
+  /* sections */
+  section { padding: 46px 0; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 24px; flex-wrap: wrap; }
+  .kicker { font-size: 13px; font-weight: 900; letter-spacing: 2px; color: var(--brand); text-transform: uppercase; }
+  h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.25; margin: 6px 0 0; font-weight: 900; }
+  .sec-sub { color: var(--sub); margin: 8px 0 0; max-width: 46em; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  /* does / does not */
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .role { padding: 22px; }
+  .role h3 { margin: 12px 0 6px; font-size: 18px; }
+  .role p { margin: 0; color: var(--sub); font-size: 14.5px; }
+  .role-ico { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; }
+  .ico-blue { background: var(--brand-soft); color: var(--brand-dark); }
+  .ico-green { background: var(--green-soft); color: #0F8A64; }
+  .ico-orange { background: var(--orange-soft); color: var(--orange-deep); }
+  .honest { margin-top: 16px; padding: 16px 20px; border-radius: 16px; background: #FFFBF6; border: 1.5px solid #F6DCC6; color: #7A4A22; font-size: 14.5px; display: flex; gap: 12px; align-items: flex-start; }
+  .honest b { color: var(--orange-deep); }
+  /* video */
+  .video-grid { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
+  .phone { border-radius: 32px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 26px 60px rgba(23, 32, 51, 0.2); background: #0B1220; aspect-ratio: 9 / 16; }
+  .phone video { width: 100%; height: 100%; display: block; object-fit: cover; background: #0B1220; }
+  .video-meta h3 { margin: 0 0 8px; font-size: 22px; }
+  .video-meta p { color: var(--sub); margin: 0 0 14px; }
+  .meta-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .meta-list li { background: #fff; border: 1.5px solid var(--line); border-radius: 13px; padding: 10px 14px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .meta-list span { color: var(--muted); font-weight: 600; }
+  .chap { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chap li { font-size: 13px; font-weight: 700; color: #3a4860; background: var(--brand-soft); border-radius: 999px; padding: 5px 12px; }
+  /* steps */
+  .steps { display: flex; flex-direction: column; gap: 18px; }
+  .step { display: grid; grid-template-columns: 250px 1fr; gap: 26px; padding: 22px; align-items: center; }
+  .step:nth-child(even) { grid-template-columns: 1fr 250px; }
+  .step:nth-child(even) .step-shot { order: 2; }
+  .step-shot { border-radius: 24px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 18px 40px rgba(23,32,51,.16); background: #EEF3FB; }
+  .step-shot img { width: 100%; }
+  .step-num { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; color: var(--brand-dark); background: var(--brand-soft); border-radius: 999px; padding: 4px 13px; font-size: 13px; letter-spacing: .5px; }
+  .step h3 { font-size: 22px; margin: 10px 0 4px; }
+  .step .goal { color: var(--sub); margin: 0 0 12px; font-size: 14.5px; }
+  .how { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .how li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .how i { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 8px; background: #EEF3FB; color: var(--brand-dark); font-style: normal; font-weight: 900; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .tip { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #0F8A64; background: var(--green-soft); border-radius: 10px; padding: 7px 12px; }
+  /* features */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .feat { padding: 20px 20px 18px; }
+  .feat h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .feat p { margin: 0; color: var(--sub); font-size: 14px; }
+  .feat .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-dark); background: var(--brand-soft); border-radius: 7px; padding: 2px 8px; margin-bottom: 10px; letter-spacing: .5px; }
+  .feat .tag.o { color: var(--orange-deep); background: var(--orange-soft); }
+  .feat .tag.g { color: #0F8A64; background: var(--green-soft); }
+  /* gallery */
+  .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .gal figure { margin: 0; overflow: hidden; }
+  .gal a { display: block; }
+  .gal img { width: 100%; transition: transform .25s ease; border-bottom: 1.5px solid var(--line); }
+  .gal a:hover img { transform: scale(1.015); }
+  .gal figcaption { padding: 12px 16px; font-size: 13.5px; font-weight: 700; color: #33425a; display: flex; justify-content: space-between; gap: 10px; }
+  .gal figcaption span { color: var(--muted); font-weight: 600; }
+  /* faq */
+  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  details.qa { padding: 0 20px; }
+  details.qa summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 800; font-size: 15.5px; display: flex; align-items: center; gap: 10px; }
+  details.qa summary::-webkit-details-marker { display: none; }
+  details.qa summary::after { content: "+"; margin-left: auto; color: var(--brand); font-size: 20px; font-weight: 900; line-height: 1; }
+  details.qa[open] summary::after { content: "−"; }
+  details.qa .a { padding: 0 0 16px; color: var(--sub); font-size: 14.5px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  details.qa .a b { color: var(--ink); }
+  /* cta */
+  .cta-box { position: relative; overflow: hidden; border-radius: 26px; padding: 38px 36px; background: linear-gradient(135deg, #2457C5 0%, #3978F6 55%, #5B93FF 100%); color: #fff; box-shadow: 0 26px 60px rgba(36, 87, 197, 0.32); }
+  .cta-box::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.22), transparent); }
+  .cta-box h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); }
+  .cta-box p { margin: 0 0 18px; max-width: 46em; color: rgba(255,255,255,.9); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+  .btn-white { background: #fff; color: var(--brand-dark); box-shadow: 0 12px 26px rgba(9, 24, 60, .25); }
+  .btn-white:hover { background: #F2F7FF; }
+  .btn-outline { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.5); }
+  .btn-outline:hover { background: rgba(255,255,255,.2); }
+  .cta-note { margin-top: 16px !important; font-size: 13px; color: rgba(255,255,255,.78) !important; }
+  footer { padding: 28px 0 44px; color: var(--muted); font-size: 13px; }
+  footer .foot-in { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; }
+  /* responsive */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+    .hero-visual { order: -1; }
+    .hero-cover { width: min(300px, 70vw); }
+    .float-chip { display: none; }
+    .three, .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .video-grid { grid-template-columns: 1fr; }
+    .phone { width: min(320px, 78vw); margin: 0 auto; }
+    .faq { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 15px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .step, .step:nth-child(even) { grid-template-columns: 1fr; gap: 16px; }
+    .step:nth-child(even) .step-shot { order: 0; }
+    .step-shot { width: min(240px, 70vw); margin: 0 auto; }
+    .three, .feat-grid, .gal { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .meta-list { grid-template-columns: 1fr 1fr; }
+    .cta-box { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="AI STUDIO 首页">
+      <span class="brand-mark"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><polygon points="2,1.5 16.5,10 2,18.5" fill="#fff"/></svg></span>
+      <span>AI STUDIO<small>AI 视频创作工作台 · 使用教程</small></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#what">它能做什么</a>
+      <a href="#film">看宣传片</a>
+      <a href="#steps">7 步实操</a>
+      <a href="#features">亮点功能</a>
+      <a href="#gallery">界面预览</a>
+      <a href="#faq">常见问题</a>
+      <a class="nav-cta" href="#get">获取方式</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> AI STUDIO · 7 步实操教程</span>
+        <h1>我让 AI 给自己造了个<br><span class="blue">视频工作室</span></h1>
+        <p class="lead">不是一个只会聊天的 AI，而是一套真的能出片的工作流：AI 负责看懂素材、规划分镜；本地工具负责动画、合成和渲染；最后把成片、字幕、音轨和工程文件一起打包。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#film"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><polygon points="2,1.5 16.5,10 2,18.5" fill="#fff"/></svg> 看宣传片（64 秒）</a>
+          <a class="btn btn-ghost" href="#steps">直接看 7 步教程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>7 步</strong><span>真实工作台录制</span></div>
+          <div class="stat"><strong>11 项</strong><span>交付文件一键打包</span></div>
+          <div class="stat"><strong>本地</strong><span>素材与密钥不出本机</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-cover"><img src="assets/cover.jpg" width="1080" height="1920" alt="宣传片封面：我让 AI 给自己造了个视频工作室 · 7 步实操教程" /></div>
+        <div class="float-chip fc-1"><span class="dot blue"></span><div>7 个工位<small>导入 → 分析 → 分镜 → 动画 → 合成 → 音频 → 交付</small></div></div>
+        <div class="float-chip fc-2"><span class="dot green"></span><div>真实界面录制<small>不是概念演示</small></div></div>
+        <div class="float-chip fc-3"><span class="dot"></span><div>小剪 · 数字工位<small>它也会加班</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT -->
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">WHAT IT IS</div>
+          <h2>它能做什么，不能做什么</h2>
+          <p class="sec-sub">先把边界说清楚：这套工作台把“想做什么、素材怎么选、最后行不行”留给你，把重复的活交给 AI 和本地工具。</p>
+        </div>
+      </div>
+      <div class="three">
+        <div class="card role">
+          <div class="role-ico ico-blue">AI</div>
+          <h3>AI 负责理解与规划</h3>
+          <p>看懂每一张素材的场景、主体与画质评分；按你的目标规划镜头顺序、时长、动画与字幕；还能根据一句话描述生成新的 Remotion 动画组件。</p>
+        </div>
+        <div class="card role">
+          <div class="role-ico ico-green">本</div>
+          <h3>本地工具负责执行</h3>
+          <p>FFmpeg 负责裁切、拼接、字幕烧录、混音与封装；Remotion 负责透明动效的实时预览与渲染；交付时把成片、字幕、音轨、工程文件一次打包。</p>
+        </div>
+        <div class="card role">
+          <div class="role-ico ico-orange">你</div>
+          <h3>你负责目标与审核</h3>
+          <p>决定视频要讲什么、哪些素材留下、分镜和字幕怎么改；每一步的修改都可以预览、保存、回退，最终由你确认再出片。</p>
+        </div>
+      </div>
+      <div class="honest">
+        <span class="dot" style="margin-top:8px"></span>
+        <div><b>它不是“全自动一键出片”。</b> 目标、素材取舍与最终审核仍然由人决定；视频里的每一步都是真实工作台录制，没有伪造任务状态或数据。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM -->
+  <section id="film">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">WATCH</div>
+          <h2>先看 64 秒宣传片</h2>
+          <p class="sec-sub">蓝白清爽版 · 1080×1920 竖屏 · 30fps · 中文字幕 + 普通话旁白。看完正好学会整套流程。</p>
+        </div>
+      </div>
+      <div class="video-grid">
+        <div class="phone">
+          <video id="promoVideo" controls playsinline preload="metadata" poster="assets/cover.jpg">
+            <source src="media/final_promo.mp4" type="video/mp4" />
+            你的浏览器不支持视频播放，请直接打开 <a href="media/final_promo.mp4">media/final_promo.mp4</a>。
+          </video>
+        </div>
+        <div class="video-meta card" style="padding:26px">
+          <h3>《我让 AI 给自己造了一个视频工作室》</h3>
+          <p>前半段用 7 步实操带你把工作台跑通一遍，后半段……小剪以为下班了，结果工作台又收到一批照片。</p>
+          <ul class="meta-list">
+            <li><span>时长</span> 64.0 秒</li>
+            <li><span>规格</span> 1080×1920 · 30fps</li>
+            <li><span>编码</span> H.264 + AAC 立体声</li>
+            <li><span>画面</span> 真实工作台界面录制</li>
+          </ul>
+          <ul class="chap" aria-label="章节">
+            <li>00:00 开场钩子</li>
+            <li>00:05 工作室亮相</li>
+            <li>00:11 导入素材</li>
+            <li>00:18 AI 素材分析</li>
+            <li>00:25 智能分镜</li>
+            <li>00:33 动画制作 + 视频合成</li>
+            <li>00:41 音频控制 + 最终交付</li>
+            <li>00:49 以为下班了</li>
+            <li>00:56 反转与结尾公式</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">TUTORIAL · 7 STEPS</div>
+          <h2>7 步实操：跟着点就行</h2>
+          <p class="sec-sub">每一步都配了「操作步骤」卡片。下面是文字版，截图全部来自宣传片里的真实操作画面。</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article class="card step">
+          <div class="step-shot"><img src="assets/step1_import.jpg" loading="lazy" alt="第 1 步 导入素材 真实画面" /></div>
+          <div>
+            <span class="step-num">STEP 01 · 素材导入</span>
+            <h3>把照片和视频放进工作台</h3>
+            <p class="goal">不用先整理文件夹——先把素材都收进来，自动归类缩略图。</p>
+            <ul class="how">
+              <li><i>1</i><span>点右上角「＋ 添加素材」，或把文件直接拖进虚线区域</span></li>
+              <li><i>2</i><span>系统按哈希缓存自动归类缩略图，底部实时显示导入进度</span></li>
+              <li><i>3</i><span>左侧按 全部 / 收藏 / 待选 / 排除 与类型、时长筛选；右侧查看只读详情</span></li>
+            </ul>
+            <span class="tip"><span class="dot green"></span> 支持 JPG / PNG / HEIC / MP4 / MOV；HEIC 与实况照片（同名 MOV）都能直接导入预览，原始素材只读不改。</span>
+          </div>
+        </article>
+
+        <article class="card step">
+          <div class="step-shot"><img src="assets/step2_analysis.jpg" loading="lazy" alt="第 2 步 AI 素材分析 真实画面" /></div>
+          <div>
+            <span class="step-num">STEP 02 · AI 素材分析</span>
+            <h3>让 AI 看懂每一张素材</h3>
+            <p class="goal">先看懂，再决定哪些素材值得进分镜。</p>
+            <ul class="how">
+              <li><i>1</i><span>点「分析全部未分析」批量跑，或单张卡片点「开始分析」</span></li>
+              <li><i>2</i><span>展开「完整分析结果」，看场景识别、主体识别、构图、画质评分与推荐使用场景</span></li>
+              <li><i>3</i><span>勾选「用于分镜」只留下好素材，其余留给下次</span></li>
+            </ul>
+            <span class="tip"><span class="dot green"></span> 缺失字段如实标注“未检测/不编造”；评分是模型真实输出，不是写死的数字。</span>
+          </div>
+        </article>
+
+        <article class="card step">
+          <div class="step-shot"><img src="assets/step3_storyboard.jpg" loading="lazy" alt="第 3 步 智能分镜 真实画面" /></div>
+          <div>
+            <span class="step-num">STEP 03 · 智能分镜</span>
+            <h3>排好镜头，改好每一句字幕</h3>
+            <p class="goal">左列表 · 中预览 · 右（窄屏时在下方）编辑，改哪里看哪里。</p>
+            <ul class="how">
+              <li><i>1</i><span>点「重新生成分镜」或「＋ 添加镜头」</span></li>
+              <li><i>2</i><span>选中镜头 → 改时长 / 动画 / 转场 / 字幕，中间预览实时更新</span></li>
+              <li><i>3</i><span>点「应用并保存」；镜头卡片可拖拽排序，也可用 ↑↓ 调整</span></li>
+            </ul>
+            <span class="tip"><span class="dot green"></span> 中间预览只在浏览器本地显示，不会修改或覆盖原始素材。</span>
+          </div>
+        </article>
+
+        <article class="card step">
+          <div class="step-shot"><img src="assets/step4_motion.jpg" loading="lazy" alt="第 4 步 动画制作 实时调节 真实画面" /></div>
+          <div>
+            <span class="step-num">STEP 04 · 动画制作</span>
+            <h3>实时预览：拖时间轴、切速度、换底色、打标记</h3>
+            <p class="goal">组合库里有 18 个现成组合，也可以在右侧用一句话让 AI 生成新的 Remotion 动画组件。</p>
+            <ul class="how">
+              <li><i>1</i><span>播放 / 暂停、逐帧（← →）、拖动时间轴，细看每一帧</span></li>
+              <li><i>2</i><span>0.5×–2× 切速度、棋盘格 / 黑底 / 浅底 换底色，实时生效不用重载</span></li>
+              <li><i>3</i><span>给关键帧写批注 → 点「标记当前帧」，标记自动保存进项目</span></li>
+              <li><i>4</i><span>写描述时可点「AE 感提示词」芯片追加：电影感标题 / 数据看板 / 粒子光效 / 路径描边 / 3D 视差 / 逐字动效…</span></li>
+            </ul>
+            <span class="tip"><span class="dot green"></span> 选中的动画会自动带去下一步「视频合成」叠加；透明底组件只生成 TSX 并编译校验，不改原有组合。</span>
+          </div>
+        </article>
+
+        <article class="card step">
+          <div class="step-shot"><img src="assets/step5_production.jpg" loading="lazy" alt="第 5 步 视频合成 真实画面" /></div>
+          <div>
+            <span class="step-num">STEP 05 · 视频合成</span>
+            <h3>一键合成，右侧看 6 步进度</h3>
+            <p class="goal">裁切、拼接、字幕烧录、动画叠加、混音、封装 ffmpeg 一条流水线。</p>
+            <ul class="how">
+              <li><i>1</i><span>核对画面比例（9:16 / 16:9 / 1:1）、帧率与「烧录字幕」「叠加动画」选项</span></li>
+              <li><i>2</i><span>点「开始制作渲染」，右侧 6 步进度实时变化</span></li>
+              <li><i>3</i><span>全部变绿即完成：成片可预览，归档到 production/runs/ 并出现在交付页</span></li>
+            </ul>
+            <span class="tip"><span class="dot green"></span> 每次渲染都归档，历史成片可回看；失败会给出具体步骤与错误信息。</span>
+          </div>
+        </article>
+
+        <article class="card step">
+          <div class="step-shot"><img src="assets/step6_audio.jpg" loading="lazy" alt="第 6 步 音频控制 真实画面" /></div>
+          <div>
+            <span class="step-num">STEP 06 · 音频控制</span>
+            <h3>原声、背景音乐、配音、音效都自己掌控</h3>
+            <p class="goal">默认不自动加背景音乐；每一条启用的音轨都会导出成独立 WAV。</p>
+            <ul class="how">
+              <li><i>1</i><span>勾选要用的原声 / 手动添加的轨道，或点「导入音频」</span></li>
+              <li><i>2</i><span>调音量、起始时间、淡入淡出，可循环铺满时间线</span></li>
+              <li><i>3</i><span>点「生成混音预览」试听；下方「独立音轨」可逐条下载，并导出 tracks.json 清单</span></li>
+            </ul>
+            <span class="tip"><span class="dot green"></span> 独立音轨方便后续进剪映继续调整；未启用任何音轨时输出静音轨而不是硬塞音乐。</span>
+          </div>
+        </article>
+
+        <article class="card step">
+          <div class="step-shot"><img src="assets/step7_delivery.jpg" loading="lazy" alt="第 7 步 最终交付 真实画面" /></div>
+          <div>
+            <span class="step-num">STEP 07 · 最终交付</span>
+            <h3>确认成片，11 项交付文件一次打包</h3>
+            <p class="goal">成片 + 字幕 + 音轨 + 工程文件，不再东一个西一个。</p>
+            <ul class="how">
+              <li><i>1</i><span>核对分辨率、时长、帧率、文件大小，预览成片</span></li>
+              <li><i>2</i><span>需要时点「重新交付」重新打包；界面会列出每次交付的文件清单</span></li>
+              <li><i>3</i><span>下载成片 / 字幕 / 音轨 / 工程文件，或直接打开输出文件夹</span></li>
+            </ul>
+            <span class="tip"><span class="dot green"></span> 交付目录里包含 final.mp4、字幕（SRT/ASS）、混音与独立音轨、工程快照、交付清单与说明；原始素材始终只读保留。</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">HIGHLIGHTS</div>
+          <h2>几个真正省事的细节</h2>
+          <p class="sec-sub">都是工作台里已经能用的功能，不是概念图。</p>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <div class="card feat">
+          <span class="tag o">实时预览</span>
+          <h3>像剪辑软件一样调动画</h3>
+          <p>时间轴逐帧、0.5×–2× 变速、三种底色实时切换、给关键帧写批注并保存，改完马上看到画面。</p>
+        </div>
+        <div class="card feat">
+          <span class="tag g">格式兼容</span>
+          <h3>HEIC 与实况照片直接导入</h3>
+          <p>iPhone 拍的 HEIC 不用先转 JPG；同名 MOV 的实况照片自动配对，详情里直接播放动态效果，合成时也能用动态画面。</p>
+        </div>
+        <div class="card feat">
+          <span class="tag">AI 动画</span>
+          <h3>一句话生成新的 Remotion 组件</h3>
+          <p>描述画面、文字、配色与节奏，AI 写出 TSX 组件并自动编译进预览；原有 18 个组合保持不动。</p>
+        </div>
+        <div class="card feat">
+          <span class="tag">交付</span>
+          <h3>成片、字幕、音轨、工程一次打包</h3>
+          <p>音频默认不自动加 BGM，每条启用音轨都导出独立 WAV；交付清单带文件大小与更新时间，随时可重新交付。</p>
+        </div>
+        <div class="card feat">
+          <span class="tag">配音</span>
+          <h3>TTS 旁白 + 真人录音随时替换</h3>
+          <p>宣传片工坊里可以按句试听、重录你的真人配音，重生成音频并重新封装成片，字幕与口播稿同步可编辑。</p>
+        </div>
+        <div class="card feat">
+          <span class="tag g">本地安全</span>
+          <h3>素材与密钥都在你自己的电脑上</h3>
+          <p>工作台只在本机 127.0.0.1 运行；原始照片视频只读不覆盖；API Key 保存在本机 .env，不会写进前端页面或视频。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">SCREENSHOTS</div>
+          <h2>真实界面一览</h2>
+          <p class="sec-sub">蓝白清爽主题 · 宽屏三栏 / 窄屏自适应。点图可看大图。</p>
+        </div>
+      </div>
+      <div class="gal">
+        <figure class="card"><a href="assets/ui_materials.jpg" target="_blank" rel="noopener"><img src="assets/ui_materials.jpg" loading="lazy" alt="01 素材导入界面" /></a><figcaption>01 素材导入 <span>拖拽上传 · 分类筛选 · 只读详情</span></figcaption></figure>
+        <figure class="card"><a href="assets/ui_analysis.jpg" target="_blank" rel="noopener"><img src="assets/ui_analysis.jpg" loading="lazy" alt="02 AI 素材分析界面" /></a><figcaption>02 AI 素材分析 <span>卡片式结果 · 缺失字段如实标注</span></figcaption></figure>
+        <figure class="card"><a href="assets/ui_storyboard.jpg" target="_blank" rel="noopener"><img src="assets/ui_storyboard.jpg" loading="lazy" alt="03 智能分镜界面" /></a><figcaption>03 智能分镜 <span>左列表 · 中预览 · 右编辑</span></figcaption></figure>
+        <figure class="card"><a href="assets/ui_motion.jpg" target="_blank" rel="noopener"><img src="assets/ui_motion.jpg" loading="lazy" alt="04 动画制作界面" /></a><figcaption>04 动画制作 <span>实时时间轴 · 变速 · 帧标记</span></figcaption></figure>
+        <figure class="card"><a href="assets/ui_production.jpg" target="_blank" rel="noopener"><img src="assets/ui_production.jpg" loading="lazy" alt="05 视频合成界面" /></a><figcaption>05 视频合成 <span>6 步进度 · 历史归档</span></figcaption></figure>
+        <figure class="card"><a href="assets/ui_audio.jpg" target="_blank" rel="noopener"><img src="assets/ui_audio.jpg" loading="lazy" alt="06 音频控制界面" /></a><figcaption>06 音频控制 <span>音量 / 起始 / 淡入淡出 / 独立音轨</span></figcaption></figure>
+        <figure class="card"><a href="assets/ui_delivery.jpg" target="_blank" rel="noopener"><img src="assets/ui_delivery.jpg" loading="lazy" alt="07 最终交付界面" /></a><figcaption>07 最终交付 <span>预览 · 规格 · 打包下载</span></figcaption></figure>
+        <figure class="card"><a href="assets/ui_promo.jpg" target="_blank" rel="noopener"><img src="assets/ui_promo.jpg" loading="lazy" alt="08 宣传片工坊界面" /></a><figcaption>08 宣传片工坊 <span>口播稿 · 真人录音 · 字幕配置 · 重新渲染</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">FAQ</div>
+          <h2>常见问题</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details class="qa card" open>
+          <summary>这套工作台是“全自动一键出片”吗？</summary>
+          <div class="a">不是。它是<b>半自动的创作流水线</b>：AI 帮你分析素材、规划分镜、生成动画组件；本地工具负责渲染与打包。视频主题、素材取舍和最终审核仍由你决定，所以每一步都有可改、可预览、可保存的环节。</div>
+        </details>
+        <details class="qa card">
+          <summary>我的照片、视频和 API Key 会被上传吗？</summary>
+          <div class="a">工作台在本机运行，项目文件和素材都保存在你自己的项目目录里；<b>原始照片和视频只读，不会被覆盖</b>。API Key 放在本机 workbench 目录的 .env 中，不写入前端代码、日志或视频。只有你主动点击 AI 分析/生成时，对应素材或描述才会发送给你配置的模型服务。</div>
+        </details>
+        <details class="qa card">
+          <summary>需要安装什么环境？</summary>
+          <div class="a">一个本地 Node 工作台服务 + FFmpeg + Python（用于图片与音频处理）+ Remotion（React 动画渲染）。不需要购买视频生成套餐；没有配置模型密钥时，素材管理、分镜编辑、视频合成、音频控制、交付等本地功能仍然可用。</div>
+        </details>
+        <details class="qa card">
+          <summary>支持哪些素材格式？iPhone 的 HEIC / 实况照片可以吗？</summary>
+          <div class="a">支持 JPG / PNG / HEIC / HEIF / MP4 / MOV。<b>HEIC 可直接导入</b>并用转码预览；<b>实况照片</b>（HEIC/HEIF + 同名 MOV）会自动配对，详情和分镜预览里直接播放动态效果，合成时也可以使用动态画面。</div>
+        </details>
+        <details class="qa card">
+          <summary>费用大概多少？</summary>
+          <div class="a">工作台本身和本地渲染（FFmpeg / Remotion / 音频合成）不产生额外 API 费用。只有 AI 素材分析、AI 生成动画组件会按你配置的模型服务按量计费；宣传片这次制作整体控制在 <b>0.50 元以内</b>。</div>
+        </details>
+        <details class="qa card">
+          <summary>宣传片里的旁白能换成我自己的声音吗？</summary>
+          <div class="a">可以。在「08 宣传片工坊」里选一句口播稿，点「开始录音」对着麦克风读，保存后点「按真人录音重生成」，工作台会重新混音、封装并打包交付文件，字幕与口播稿也可以同步修改。</div>
+        </details>
+        <details class="qa card">
+          <summary>能在手机或平板上用吗？</summary>
+          <div class="a">工作台目标是桌面浏览器（1920×1080、1440×900、1280×800 以及 1080px 窄窗/竖屏都已适配）。手机可以正常观看本页和宣传片，但不建议在手机上执行渲染任务。</div>
+        </details>
+        <details class="qa card">
+          <summary>这个页面和“小剪”是什么关系？</summary>
+          <div class="a">小剪是给这套工作流设计的“数字工位”角色：奶油白胶囊机身、深色屏幕脸、橙色矩形眼和播放键胸章，会跟着教程一起认真工作、扫描分析、当导演……然后在结尾加班。它由 Remotion 组件统一绘制，所以每条画面里形象都一致。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET -->
+  <section id="get">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>想上手这套工作台？</h2>
+        <p>工作台目前在本机运行，公开体验入口还没有开放。获取方式、最新进展和真实操作演示，请以抖音视频的置顶评论为准。</p>
+        <div class="cta-actions">
+          <a class="btn btn-white" href="#film">再看一遍宣传片</a>
+          <a class="btn btn-outline" href="#steps">复习 7 步教程</a>
+        </div>
+        <p class="cta-note">本页是静态介绍页：不收集任何个人信息，也不包含工作台后台或任何密钥。工作台公开入口确定后会在本页和抖音置顶评论同步更新。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>AI STUDIO · AI 视频创作工作台 · 7 步实操教程</span>
+    <span>更新于 2026-12-17 · 蓝白清爽版 · 本页无追踪脚本</span>
+  </div>
+</footer>
+
+<script>
+  // 点击导航后聚焦对应视频（小增强，无外部依赖）
+  document.querySelectorAll('a[href="#film"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var v = document.getElementById('promoVideo');
+      if (v) { try { v.pause(); } catch (e) {} }
+    });
+  });
+</script>
+</body>
+</html>

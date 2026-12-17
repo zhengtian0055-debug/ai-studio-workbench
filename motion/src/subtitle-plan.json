@@ -1,0 +1,867 @@
+{
+  "template": "口播字幕-黑体居中",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "cut_duration": 82.25,
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.53,
+      "end": 3.59,
+      "text": "17块2 广西的芋头 发的是顺丰",
+      "lines": [
+        "17块2 广西的芋头",
+        "发的是顺丰"
+      ],
+      "highlights": [
+        "17块2",
+        "顺丰"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "17块2",
+            "hl": true
+          },
+          {
+            "text": " 广西的芋头",
+            "hl": false
+          }
+        ],
+        [
+          {
+            "text": "发的是",
+            "hl": false
+          },
+          {
+            "text": "顺丰",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "start": 3.84,
+      "end": 6.48,
+      "text": "这6单最贵的不到26块",
+      "lines": [
+        "这6单最贵的不到26块"
+      ],
+      "highlights": [
+        "26块",
+        "6单"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "这",
+            "hl": false
+          },
+          {
+            "text": "6单",
+            "hl": true
+          },
+          {
+            "text": "最贵的不到",
+            "hl": false
+          },
+          {
+            "text": "26块",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "start": 6.48,
+      "end": 8.58,
+      "text": "全部包邮",
+      "lines": [
+        "全部包邮"
+      ],
+      "highlights": [
+        "包邮"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "全部",
+            "hl": false
+          },
+          {
+            "text": "包邮",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "start": 8.58,
+      "end": 11.56,
+      "text": "还有一单12块6的腊肠 我点了退款",
+      "lines": [
+        "还有一单12块6的腊肠",
+        "我点了退款"
+      ],
+      "highlights": [
+        "12块6",
+        "腊肠",
+        "退款"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "还有一单",
+            "hl": false
+          },
+          {
+            "text": "12块6",
+            "hl": true
+          },
+          {
+            "text": "的",
+            "hl": false
+          },
+          {
+            "text": "腊肠",
+            "hl": true
+          }
+        ],
+        [
+          {
+            "text": "我点了",
+            "hl": false
+          },
+          {
+            "text": "退款",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 5,
+      "start": 11.56,
+      "end": 12.61,
+      "text": "当天到账",
+      "lines": [
+        "当天到账"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "当天到账",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "start": 12.62,
+      "end": 15.1,
+      "text": "货还在路上 钱先回来了",
+      "lines": [
+        "货还在路上 钱先回来了"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "货还在路上 钱先回来了",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "start": 15.1,
+      "end": 16.32,
+      "text": "不是我运气好",
+      "lines": [
+        "不是我运气好"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "不是我运气好",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 8,
+      "start": 16.32,
+      "end": 18.56,
+      "text": "这是这里的默认规则",
+      "lines": [
+        "这是这里的默认规则"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "这是这里的默认规则",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 9,
+      "start": 18.56,
+      "end": 20.66,
+      "text": "你先看我的首页 百亿补贴上",
+      "lines": [
+        "你先看我的首页 百亿补贴上"
+      ],
+      "highlights": [
+        "百亿补贴"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "你先看我的首页 ",
+            "hl": false
+          },
+          {
+            "text": "百亿补贴",
+            "hl": true
+          },
+          {
+            "text": "上",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 10,
+      "start": 20.66,
+      "end": 22.46,
+      "text": "躺着1万4的",
+      "lines": [
+        "躺着1万4的"
+      ],
+      "highlights": [
+        "1万4"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "躺着",
+            "hl": false
+          },
+          {
+            "text": "1万4",
+            "hl": true
+          },
+          {
+            "text": "的",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 11,
+      "start": 23.12,
+      "end": 25.68,
+      "text": "iPhone 还有三千三的Gucci",
+      "lines": [
+        "iPhone",
+        "还有三千三的Gucci"
+      ],
+      "highlights": [
+        "Gucci",
+        "iPhone"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "iPhone",
+            "hl": true
+          }
+        ],
+        [
+          {
+            "text": "还有三千三的",
+            "hl": false
+          },
+          {
+            "text": "Gucci",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 12,
+      "start": 26.27,
+      "end": 28.34,
+      "text": "补贴是真的 平台砸大牌",
+      "lines": [
+        "补贴是真的 平台砸大牌"
+      ],
+      "highlights": [
+        "补贴"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "补贴",
+            "hl": true
+          },
+          {
+            "text": "是真的 平台砸大牌",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 13,
+      "start": 28.34,
+      "end": 30.2,
+      "text": "政府发消费券",
+      "lines": [
+        "政府发消费券"
+      ],
+      "highlights": [
+        "消费券"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "政府发",
+            "hl": false
+          },
+          {
+            "text": "消费券",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 14,
+      "start": 30.2,
+      "end": 33.65,
+      "text": "我买的17块钱的芋头不在补贴名单里",
+      "lines": [
+        "我买的17块钱的芋头",
+        "不在补贴名单里"
+      ],
+      "highlights": [
+        "17块钱",
+        "补贴"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "我买的",
+            "hl": false
+          },
+          {
+            "text": "17块钱",
+            "hl": true
+          },
+          {
+            "text": "的芋头",
+            "hl": false
+          }
+        ],
+        [
+          {
+            "text": "不在",
+            "hl": false
+          },
+          {
+            "text": "补贴",
+            "hl": true
+          },
+          {
+            "text": "名单里",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 15,
+      "start": 33.92,
+      "end": 35.8,
+      "text": "那为什么还可以包邮呢",
+      "lines": [
+        "那为什么还可以包邮呢"
+      ],
+      "highlights": [
+        "包邮"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "那为什么还可以",
+            "hl": false
+          },
+          {
+            "text": "包邮",
+            "hl": true
+          },
+          {
+            "text": "呢",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 16,
+      "start": 36.64,
+      "end": 39.69,
+      "text": "前三季度 拼多多收入3269亿",
+      "lines": [
+        "前三季度 拼多多收入3269亿"
+      ],
+      "highlights": [
+        "3269亿",
+        "拼多多"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "前三季度 ",
+            "hl": false
+          },
+          {
+            "text": "拼多多",
+            "hl": true
+          },
+          {
+            "text": "收入",
+            "hl": false
+          },
+          {
+            "text": "3269亿",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 17,
+      "start": 39.94,
+      "end": 42.15,
+      "text": "一半以上是商家买的流量",
+      "lines": [
+        "一半以上是商家买的流量"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "一半以上是商家买的流量",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 18,
+      "start": 42.3,
+      "end": 44.65,
+      "text": "他卖的不是商品 而是那个位置",
+      "lines": [
+        "他卖的不是商品 而是那个位置"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "他卖的不是商品 而是那个位置",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 19,
+      "start": 44.85,
+      "end": 47.09,
+      "text": "谁便宜谁就能拿到这个位置",
+      "lines": [
+        "谁便宜谁就能拿到这个位置"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "谁便宜谁就能拿到这个位置",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 20,
+      "start": 47.26,
+      "end": 50.1,
+      "text": "所以便宜的源头不是补贴",
+      "lines": [
+        "所以便宜的源头不是补贴"
+      ],
+      "highlights": [
+        "补贴"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "所以便宜的源头不是",
+            "hl": false
+          },
+          {
+            "text": "补贴",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 21,
+      "start": 50.1,
+      "end": 51.17,
+      "text": "是商家让利",
+      "lines": [
+        "是商家让利"
+      ],
+      "highlights": [
+        "让利"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "是商家",
+            "hl": false
+          },
+          {
+            "text": "让利",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 22,
+      "start": 51.32,
+      "end": 54.1,
+      "text": "那笔12块6也是商家掏的",
+      "lines": [
+        "那笔12块6也是商家掏的"
+      ],
+      "highlights": [
+        "12块6"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "那笔",
+            "hl": false
+          },
+          {
+            "text": "12块6",
+            "hl": true
+          },
+          {
+            "text": "也是商家掏的",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 23,
+      "start": 54.98,
+      "end": 55.98,
+      "text": "可平台呢",
+      "lines": [
+        "可平台呢"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "可平台呢",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 24,
+      "start": 56.2,
+      "end": 58.34,
+      "text": "营收只涨了0.1%",
+      "lines": [
+        "营收只涨了0.1%"
+      ],
+      "highlights": [
+        "0.1%"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "营收只涨了",
+            "hl": false
+          },
+          {
+            "text": "0.1%",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 25,
+      "start": 58.96,
+      "end": 61.38,
+      "text": "经营利润涨了21%",
+      "lines": [
+        "经营利润涨了21%"
+      ],
+      "highlights": [
+        "21%"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "经营利润涨了",
+            "hl": false
+          },
+          {
+            "text": "21%",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 26,
+      "start": 61.38,
+      "end": 63.26,
+      "text": "是靠省钱来的",
+      "lines": [
+        "是靠省钱来的"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "是靠省钱来的",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 27,
+      "start": 63.26,
+      "end": 65.0,
+      "text": "增长熄火 它开始卷存量",
+      "lines": [
+        "增长熄火 它开始卷存量"
+      ],
+      "highlights": [
+        "存量"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "增长熄火 它开始卷",
+            "hl": false
+          },
+          {
+            "text": "存量",
+            "hl": true
+          }
+        ]
+      ]
+    },
+    {
+      "index": 28,
+      "start": 65.0,
+      "end": 68.38,
+      "text": "今年12月央视报道了仅退款的争议",
+      "lines": [
+        "今年12月央视报道了",
+        "仅退款的争议"
+      ],
+      "highlights": [
+        "12月",
+        "仅退款"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "今年",
+            "hl": false
+          },
+          {
+            "text": "12月",
+            "hl": true
+          },
+          {
+            "text": "央视报道了",
+            "hl": false
+          }
+        ],
+        [
+          {
+            "text": "仅退款",
+            "hl": true
+          },
+          {
+            "text": "的争议",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 29,
+      "start": 68.38,
+      "end": 71.02,
+      "text": "而在这三家平台里面",
+      "lines": [
+        "而在这三家平台里面"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "而在这三家平台里面",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 30,
+      "start": 71.02,
+      "end": 73.02,
+      "text": "他的申诉窗口是最短的",
+      "lines": [
+        "他的申诉窗口是最短的"
+      ],
+      "highlights": [
+        "申诉窗口"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "他的",
+            "hl": false
+          },
+          {
+            "text": "申诉窗口",
+            "hl": true
+          },
+          {
+            "text": "是最短的",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 31,
+      "start": 73.02,
+      "end": 75.15,
+      "text": "我看过那个窗口 便宜不是",
+      "lines": [
+        "我看过那个窗口 便宜不是"
+      ],
+      "highlights": [
+        "窗口"
+      ],
+      "tokens": [
+        [
+          {
+            "text": "我看过那个",
+            "hl": false
+          },
+          {
+            "text": "窗口",
+            "hl": true
+          },
+          {
+            "text": " 便宜不是",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 32,
+      "start": 75.18,
+      "end": 76.56,
+      "text": "没有人给你出钱",
+      "lines": [
+        "没有人给你出钱"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "没有人给你出钱",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 33,
+      "start": 76.56,
+      "end": 79.0,
+      "text": "而是有商家给你付掉了",
+      "lines": [
+        "而是有商家给你付掉了"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "而是有商家给你付掉了",
+            "hl": false
+          }
+        ]
+      ]
+    },
+    {
+      "index": 34,
+      "start": 79.0,
+      "end": 82.25,
+      "text": "下期我拆他到底在怕什么",
+      "lines": [
+        "下期我拆他到底在怕什么"
+      ],
+      "highlights": [],
+      "tokens": [
+        [
+          {
+            "text": "下期我拆他到底在怕什么",
+            "hl": false
+          }
+        ]
+      ]
+    }
+  ]
+}

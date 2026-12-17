@@ -1,0 +1,27 @@
+# 依赖
+node_modules/
+
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+
+# 运行数据（项目素材、成片、日志）
+projects/
+*.log
+motion-generated.json
+
+# 构建产物
+public/motion-preview/bundle.js
+public/motion-preview/compositions.json
+motion/out/
+.remotion/
+
+# 本机临时目录
+_verify/
+_backup/
+_research/
+
+# Python
+__pycache__/
+.venv/

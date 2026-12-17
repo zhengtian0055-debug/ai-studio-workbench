@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Remotion 实时预览</title>
+  <style>
+    html, body, #root { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #eef4fc; }
+    body { font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #172033; }
+    .stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; transition: background 0.18s ease; }
+    .player-wrap { max-width: 100vw; max-height: 100vh; box-shadow: 0 10px 30px rgba(23, 32, 51, 0.22); border-radius: 4px; overflow: hidden; }
+    .missing { display: grid; place-items: center; height: 100%; font-size: 14px; color: #f87171; padding: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="./bundle.js?v=2"></script>
+</body>
+</html>
